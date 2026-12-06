@@ -7,6 +7,7 @@ Static site served by GitHub Pages at https://chimexokeke.github.io
 - `be-still/`: Be Still case study (fire fox encounter, Unity 6 URP)
 - `gravedancer/`: Gravedancer case study (R15 rig, animation and Luau runtime for Roblox)
 - `nkiruka/`: Nkiruka "Stillwing" case study (fighter on a cane, Maya animation, Unreal Engine 5)
+- `workbook/`: Chimex Game Design Workbook, a fill-in design tool (wording in `content.js`, example in `example.js`, logic in `app.js`; answers saved in the visitor's browser)
 - `style.css`: shared styles; colours are the variables at the top
 - `img/`: images
 

@@ -55,6 +55,10 @@
   .pcard h3 { font-size: 17px; margin: 12px 0 2px; }
   .pcard p { margin: 0; color: var(--muted); font-size: 14px; }
   .itch { margin-top: 28px; }
+  .tool-card { display: block; text-decoration: none; color: inherit; max-width: 760px; transition: border-color .2s, transform .25s; }
+  .tool-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+  .tool-card h3 { font-size: 23px; margin: 4px 0 8px; }
+  .tool-card:hover h3 { color: var(--gold); }
 
   .about { display: grid; gap: 48px; grid-template-columns: 1.1fr 1fr; align-items: start; }
   @media (max-width: 860px) { .about { grid-template-columns: 1fr; } }
@@ -82,6 +86,7 @@
   <ul>
     <li><a href="#work">Work</a></li>
     <li class="hide-sm"><a href="#projects">Projects</a></li>
+    <li class="hide-sm"><a href="#tools">Tools</a></li>
     <li class="hide-sm"><a href="#about">About</a></li>
     <li class="hide-sm"><a href="#contact">Contact</a></li>
     <li><a class="cv" href="https://drive.google.com/file/d/1tAq3x4Yciy3QJZXcCHO-OlThAqRpUGyt/view?usp=sharing">CV</a></li>
@@ -158,6 +163,21 @@
       <a class="pcard" href="https://sites.google.com/view/okekechimezie/home/short-films-and-commercials"><div class="cover"><div role="img" aria-label="Still from an animated commercial" style="background-image:url(img/projects/films.webp)"></div></div><h3>Short films &amp; commercials</h3><p>Animation supervisor and animator</p></a>
     </div>
     <a class="btn itch" href="https://chimex.itch.io">Play my games on itch.io →</a>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eyebrow">Tools</div><h2>For game designers</h2></div>
+      <p>Free tools I made for my own design process.</p>
+    </div>
+    <a class="card tool-card" href="workbook/">
+      <div class="meta">Web tool · works on phone and PC</div>
+      <h3>Chimex Game Design Workbook</h3>
+      <p class="muted">From a spark of an idea to a finished game design document. Design thinking to find the idea, then step-by-step questions on core loop, player experience, world, scope and playtesting. Exports your GDD as PDF or Markdown.</p>
+      <span class="more">Open the workbook</span>
+    </a>
   </div>
 </section>
 
