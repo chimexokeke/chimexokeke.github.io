@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
 <style>
   :root { --violet: #b48cff; }
@@ -194,33 +194,6 @@
       <div class="card fix"><h3>Jump height counted twice</h3><p>I had lifted the hips by up to 10.5 studs in the clips. Roblox physics lifts the character as well, so the body would have floated far above its hitbox.</p><p><b>Fix:</b> the hips stay at standing height in the clip. The poses sell the jump and physics does the lifting.</p></div>
       <div class="card fix"><h3>Attacks over running legs</h3><p>Playing the swings on the upper body only, over a run, looked broken. The chest turns more than 200° in this combo and the legs didn't follow.</p><p><b>Fix:</b> attacks use the full body and Matti stops to swing.</p></div>
       <div class="card fix"><h3>IK was bending the attacks</h3><p>Roblox's built-in look-at IK bent the chest by up to 103° even with its weight at 0, and the foot IK snapped both feet by 24° as it switched back on.</p><p><b>Fix:</b> a small two-bone solve for the legs and a separate look pass. Attacks 2 and 3 now play within 2° of the Blender clip.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="next">
-  <div class="wrap">
-    <div class="eyebrow v">Next</div>
-    <h2>What's next, and where I'd like feedback</h2>
-    <div class="grid g2" style="margin-top:20px">
-      <div>
-        <h3>Next up</h3>
-        <ul class="ticks">
-          <li>Damage, so hits connect with something</li>
-          <li>Sword trails, camera shake and hitstop</li>
-          <li>Leans while running, and a sword-twirl idle</li>
-          <li>A showcase map with a ramp and stairs to test foot planting</li>
-        </ul>
-      </div>
-      <div>
-        <h3>I'd love your eye on</h3>
-        <ul class="ticks">
-          <li><b>Weight and timing:</b> does each hit of the combo read, and does the third feel strongest?</li>
-          <li><b>Transitions:</b> do any of the starts, stops or turns pop?</li>
-          <li><b>The rig:</b> what would you want in it before you animated with it?</li>
-        </ul>
-        <p style="margin-top:18px"><a class="btn solid" href="../../#contact">Send me feedback →</a> <a class="btn" href="../">Gravedancer case study</a></p>
-      </div>
     </div>
   </div>
 </section>
