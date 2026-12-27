@@ -10,7 +10,7 @@
 <meta name="description" content="Gravedancer: a dual-sword R15 character for Roblox. Custom Blender control rig, game-ready animation, a Blender-to-Studio bridge and a Luau animation system.">
 <meta property="og:title" content="Gravedancer · R15 combat rig and animation for Roblox">
 <meta property="og:description" content="A production control rig for the 15-part Roblox body, hand-keyed animation and the runtime that plays it. By Samuel Chimezie Okeke.">
-<meta property="og:image" content="../img/gravedancer/idle_poster.webp">
+<meta property="og:image" content="https://chimexokeke.github.io/img/gravedancer/devlog/share.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -23,6 +23,10 @@
   .hero .stats { grid-template-columns: repeat(2, 1fr); }
   .quote { font-size: clamp(20px, 2.6vw, 26px); font-weight: 800; color: var(--violet); margin: 0 0 14px; }
   .clip { width: 100%; aspect-ratio: 1; object-fit: cover; background: #2b2b2f; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+  .clip.wide { aspect-ratio: 16 / 9; }
+  .pairs { display: grid; gap: 18px; grid-template-columns: repeat(2, 1fr); margin-top: 24px; }
+  .pairs video { width: 100%; height: auto; display: block; background: #2b2b2f; }
+  @media (max-width: 760px) { .pairs { grid-template-columns: 1fr; } }
   .gallery { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); align-items: start; }
   .gallery img { width: 100%; aspect-ratio: 9 / 11; object-fit: cover; background: #3a3a4c; }
   .gallery.chars { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
@@ -46,7 +50,8 @@
 <nav class="nav"><div class="wrap">
   <a class="brand" href="../">Samuel Chimezie Okeke</a>
   <ul>
-    <li><a href="#animation">Animation</a></li>
+    <li><a href="devlog/">Devlog</a></li>
+    <li class="hide-sm"><a href="#animation">Animation</a></li>
     <li class="hide-sm"><a href="#rig">Rig</a></li>
     <li class="hide-sm"><a href="#pipeline">Pipeline</a></li>
     <li class="hide-sm"><a href="#characters">Characters</a></li>
@@ -61,19 +66,20 @@
       <h1>Gravedancer</h1>
       <p class="quote">Hold. Snap. Flow.</p>
       <p class="lead">A graveyard warden who fights skeletons with a funeral-rite blade dance, built on Roblox's standard 15-part R15 body.</p>
-      <p class="muted">This project is about the parts of a character you feel more than see. It has a full control rig in Blender that bakes down to the 15 R15 parts, hand-keyed game animation, a live bridge that sends clips from Blender straight into Roblox Studio, and a Luau animation system with layers, masks, markers and procedural IK.</p>
+      <p class="muted">This project is about the parts of a character you feel more than see. It has a full control rig in Blender that bakes down to the 15 R15 parts, hand-keyed game animation, a live bridge that sends clips from Blender straight into Roblox Studio, and a Luau animation system with states, speed blending, markers and foot planting.</p>
+      <p><a class="btn solid" href="devlog/">Watch the devlog: rig to Roblox →</a></p>
       <div class="stats">
         <div class="stat"><b>77</b><span>bones in the control rig</span></div>
         <div class="stat"><b>16</b><span>exported: 15 parts + root</span></div>
-        <div class="stat"><b>30 fps</b><span>clips, specced frame by frame</span></div>
+        <div class="stat"><b>34</b><span>player clips uploaded, 30 fps</span></div>
         <div class="stat"><b>0</b><span>FBX in the animation pipeline</span></div>
       </div>
     </div>
     <figure>
-      <video class="clip shot" src="../img/gravedancer/idle.mp4" poster="../img/gravedancer/idle_poster.webp" autoplay muted loop playsinline aria-label="The calm idle loop on the block body, seen from behind with both swords on the back">
-        <img src="../img/gravedancer/idle.webp" alt="The calm idle loop on the block body, seen from behind with both swords on the back">
+      <video class="clip wide shot" src="../img/gravedancer/devlog/hero_game.mp4" poster="../img/gravedancer/devlog/hero_game_poster.webp" autoplay muted loop playsinline aria-label="In Roblox: a sprint into a roll, the three-hit combo and the charged Special">
+        <img src="../img/gravedancer/devlog/hero_game_poster.webp" alt="The block character mid-swing in Roblox with two violet swords">
       </video>
-      <figcaption>The calm idle (<code>Idle_Sheathed</code>), a 40-frame loop seen from behind, rendered from the animation file. It's uploaded and playing in game.</figcaption>
+      <figcaption>In Roblox Studio, on the plain block body: sprint, dodge roll, three-hit combo and the charged Special.</figcaption>
     </figure>
   </div>
 </header>
@@ -105,12 +111,17 @@
           <li>A seamless 40-frame loop built with Cycles modifiers. Keys are offset per channel, so the body parts overlap instead of moving together.</li>
           <li>Every looped curve's first key equals its last, and the clip range matches the cycle exactly. A longer range would make the wrist jump about 0.4 studs at the wrap.</li>
           <li>Pulled into Studio with my bridge, saved to Roblox, and set as the zero-speed sample of the locomotion blend space.</li>
-          <li>The combat idle (swords drawn, 72 frames) is being blocked now.</li>
         </ul>
-        <h3 style="margin-top:22px">Planned moveset</h3>
-        <p class="muted">Calm and combat idles, walk and run in both modes, start, stop and 180° pivot, leans, draw and sheath, a 3-hit combo, a charge-and-dash special, a dodge roll and an additive hit react. Every clip has its frame count, key poses and marker frames written down before I animate it.</p>
+        <h3 style="margin-top:22px">The moveset so far</h3>
+        <p class="muted">Calm and combat idles, jog, run and sprint, start, stop, 180° pivot and turns in place, jump and double jump, draw and sheath, a 3-hit combo, a charged special, a dodge roll, and light and heavy hit reactions. Every clip has its frame count, key poses and marker frames written down before I animate it.</p>
       </div>
     </div>
+    <h3 style="margin-top:32px">Blender and Roblox, side by side</h3>
+    <div class="pairs" style="margin-top:14px">
+      <figure><video class="shot" data-auto muted loop playsinline preload="none" width="1440" height="720" poster="../img/gravedancer/devlog/combo_poster.webp" src="../img/gravedancer/devlog/combo.mp4" aria-label="The three-hit combo, Blender and Roblox side by side"></video><figcaption>Three-hit combo</figcaption></figure>
+      <figure><video class="shot" data-auto muted loop playsinline preload="none" width="1440" height="720" poster="../img/gravedancer/devlog/startstop_poster.webp" src="../img/gravedancer/devlog/startstop.mp4" aria-label="Run start and stop, Blender and Roblox side by side"></video><figcaption>Run start and stop</figcaption></figure>
+    </div>
+    <p style="margin-top:14px"><a href="devlog/">See every clip in the devlog →</a></p>
   </div>
 </section>
 
@@ -158,7 +169,7 @@
       <div>
         <h3>Bridge</h3>
         <ul class="ticks">
-          <li>Pose markers named <code>Name:Value</code> become Roblox keyframe markers: <code>HitStart</code>, <code>ComboWindow</code>, <code>Footstep:Left</code>, <code>Draw:Right</code>.</li>
+          <li>Pose markers named <code>Name:Value</code> become Roblox keyframe markers: <code>Hit:Start</code>, <code>Combo:Start</code>, <code>Footstep:Left</code>, <code>Draw:Right</code>.</li>
           <li>Root motion on the HumanoidRootPart is folded into the Root joint, so what I see in Blender is what plays in Studio.</li>
           <li>A round-trip test compares a pose in Blender with the same pose pulled into Studio.</li>
         </ul>
@@ -166,9 +177,10 @@
       <div>
         <h3>Luau animation system</h3>
         <ul class="ticks">
-          <li>A state machine with a 2D blend space for locomotion, plus full-body and upper-body tracks for attacks while running.</li>
-          <li><b>Upper-body mask, tested in Studio:</b> the root and hip poses are weight-0 containers, so locomotion keeps the legs. My test readings showed the waist and shoulders at 1 and the root and hips at 0.</li>
-          <li>Additive layers and procedural foot IK applied as a post-pass on the joints.</li>
+          <li>A state machine for movement, turns, attacks, dodge, jumps and hits, with locomotion blended by measured speed and matched on foot contact.</li>
+          <li><b>Full-body attacks.</b> Upper-body swings over running legs were tried and dropped: the chest turns more than 200° in the combo, which only works when the hips turn too.</li>
+          <li>Root motion for the dodge, the special, starts, stops and pivots, taken from the clips.</li>
+          <li>Additive light hits, foot planting and a head look, applied as a pass on the joints after the clip.</li>
           <li>A holster script welds the swords to the back or the hands, swapping them on <code>Draw</code> / <code>Sheath</code> markers.</li>
           <li>A debug HUD (F1), modelled on Unreal's Animation Insights, lists every playing track with its priority, weight, speed and time, plus recent markers and transitions.</li>
         </ul>
@@ -211,7 +223,7 @@
 
     <div class="card wip" style="margin-top:36px">
       <h3>Still in progress</h3>
-      <p>The calm idle is in game. Next are the combat idle, the calm walk and run, and draw and sheath, then the combo. Still to come: a showcase map with a ramp and stairs to test foot IK, a capture video, and breakdowns of the rig and the animation graph.</p>
+      <p>The player's movement, combo, special, dodge, jumps and hit reactions all play in Roblox. Next are damage, sword trails, camera shake and hitstop, leans and the sword-twirl idle. After that comes a showcase map with a ramp and stairs to test the foot planting.</p>
     </div>
   </div>
 </section>
@@ -234,5 +246,14 @@
     <a href="../">← All work</a>
   </div>
 </footer>
+<script>
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (e.isIntersecting) e.target.play().catch(() => {});
+      else e.target.pause();
+    }
+  }, { rootMargin: '200px 0px' });
+  document.querySelectorAll('video[data-auto]').forEach(v => io.observe(v));
+</script>
 </body>
 </html>

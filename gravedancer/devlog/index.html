@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matti: rig to Roblox · Gravedancer devlog · Samuel Chimezie Okeke</title>
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" href="/favicon-32.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="description" content="Devlog: a Blender control rig for the Roblox R15 body, a dual-sword moveset, and the same clips playing in Roblox Studio, side by side.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://chimexokeke.github.io/gravedancer/devlog/">
+<meta property="og:title" content="Matti: rig to Roblox · Gravedancer devlog">
+<meta property="og:description" content="A control rig, a dual-sword moveset and the same clips running in Roblox, side by side. By Samuel Chimezie Okeke.">
+<meta property="og:image" content="https://chimexokeke.github.io/img/gravedancer/devlog/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+<style>
+  :root { --violet: #b48cff; }
+  .hero { padding: 56px 0 64px; background: radial-gradient(1100px 520px at 75% -10%, rgba(180,140,255,.18), transparent 60%), radial-gradient(800px 420px at 0% 0%, rgba(242,184,75,.10), transparent 60%); }
+  .hero .lead { max-width: 820px; }
+  .hero figure { margin-top: 28px; }
+  .hero .shot { box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+  video.shot { width: 100%; height: auto; display: block; background: #2b2b2f; }
+  .eyebrow.v { color: var(--violet); }
+  .beat { margin-top: 44px; }
+  .beat h3 { margin-bottom: 4px; }
+  .beat > p { margin: 0 0 14px; max-width: 820px; }
+  .rigs { display: grid; gap: 18px; grid-template-columns: repeat(2, 1fr); margin-top: 24px; }
+  .fix { border-left: 3px solid var(--violet); }
+  .fix p { margin-bottom: 0; }
+  .fix p + p { margin-top: 10px; }
+  @media (max-width: 680px) { .rigs { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="../../">Samuel Chimezie Okeke</a>
+  <ul>
+    <li class="hide-sm"><a href="#rig">Rig</a></li>
+    <li><a href="#animation">Animation</a></li>
+    <li class="hide-sm"><a href="#runtime">In Roblox</a></li>
+    <li class="hide-sm"><a href="#fixes">Fixes</a></li>
+    <li class="hide-sm"><a href="../">Case study</a></li>
+    <li><a href="../../#contact">Contact</a></li>
+  </ul>
+</div></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Gravedancer devlog · December 2026 · in development</div>
+    <h1>Matti: rig to Roblox</h1>
+    <p class="lead">Matti is the dual-sword fighter in my Roblox project, Gravedancer. This devlog follows the character from the control rig in Blender, through the animation, to the same clips playing in Roblox.</p>
+    <p class="muted">You'll see the plain block bodies here on purpose: coloured in Blender, navy in Roblox. With no outfit in the way, the poses and timing are easier to judge.</p>
+    <figure>
+      <video class="shot" src="../../img/gravedancer/devlog/devlog.mp4" poster="../../img/gravedancer/devlog/hero_game_poster.webp" controls muted playsinline preload="metadata" width="1920" height="1080" style="aspect-ratio:16/9;object-fit:cover" aria-label="One-minute video: combat in Roblox, the Blender control rig, then each clip in Blender and Roblox side by side"></video>
+      <figcaption>The whole thing in 64 seconds, no sound. Every clip is broken down below.</figcaption>
+    </figure>
+    <div class="stats">
+      <div class="stat"><b>77</b><span>bones in the control rig</span></div>
+      <div class="stat"><b>15</b><span>body parts Roblox lets it move</span></div>
+      <div class="stat"><b>34</b><span>player clips uploaded</span></div>
+      <div class="stat"><b>30 fps</b><span>authored frame by frame</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="rig">
+  <div class="wrap">
+    <div class="eyebrow v">The rig</div>
+    <h2>Animator controls on a 15-part body</h2>
+    <p class="lead">Roblox's R15 body is 15 rigid blocks. It has no extra deform bones, and scale can't be keyed. I built a 77-bone control rig on top of it in Blender, and everything it does bakes down to those 15 parts plus the root.</p>
+    <div class="rigs">
+      <figure><video class="shot" data-auto muted loop playsinline preload="none" width="720" height="720" poster="../../img/gravedancer/devlog/rig_foot_poster.webp" src="../../img/gravedancer/devlog/rig_foot.mp4" aria-label="The foot rocks back on its heel, rolls over the ball, then tips onto the toe"></video><figcaption><b>Reverse foot.</b> Separate heel, ball and toe pivots. R15 legs are perfectly straight, so the knee is pre-bent by 0.001 studs to tell the IK which way to fold.</figcaption></figure>
+      <figure><video class="shot" data-auto muted loop playsinline preload="none" width="720" height="720" poster="../../img/gravedancer/devlog/rig_body_poster.webp" src="../../img/gravedancer/devlog/rig_body.mp4" aria-label="The body sinks and shifts from side to side while hands and feet stay in place"></video><figcaption><b>IK on every limb.</b> Move the centre of gravity and the hands and feet hold their place. Each limb also switches to FK, with snapping both ways.</figcaption></figure>
+      <figure><video class="shot" data-auto muted loop playsinline preload="none" width="720" height="720" poster="../../img/gravedancer/devlog/rig_stretch_poster.webp" src="../../img/gravedancer/devlog/rig_stretch.mp4" aria-label="The left hand is pulled past full reach and the arm separates at elbow and wrist"></video><figcaption><b>Stretch without scale.</b> Past full reach, the blocks slide apart at the elbow and wrist. That's translation, so it survives the trip to Roblox.</figcaption></figure>
+      <figure><video class="shot" data-auto muted loop playsinline preload="none" width="720" height="720" poster="../../img/gravedancer/devlog/rig_twist_poster.webp" src="../../img/gravedancer/devlog/rig_twist.mp4" aria-label="The chest twists left and right while the head keeps facing forward"></video><figcaption><b>Head isolation.</b> The chest twists and the head keeps its direction, so Matti can keep looking at a target through a swing.</figcaption></figure>
+    </div>
+    <div class="beat">
+      <h3>Animating with it</h3>
+      <p>The three-hit combo with the controls showing. Left is red, right is blue, centre is yellow. The swords sit in general-purpose prop slots, so the same rig works with another weapon or with none.</p>
+      <video class="shot" style="max-width:720px" data-auto muted loop playsinline preload="none" width="720" height="720" poster="../../img/gravedancer/devlog/rig_combo_poster.webp" src="../../img/gravedancer/devlog/rig_combo.mp4" aria-label="The three-hit combo playing in Blender with the rig controls visible"></video>
+    </div>
+  </div>
+</section>
+
+<section id="animation">
+  <div class="wrap">
+    <div class="eyebrow v">Animation</div>
+    <h2>Blender on the left, Roblox on the right</h2>
+    <p class="lead">I keyed these clips in Blender. The right side is recorded from the running game with real key presses, then lined up with the Blender render. Small differences in timing are the game blending from one clip to the next.</p>
+
+    <div class="beat">
+      <h3>Calm idle</h3>
+      <p>A 40-frame loop with the swords on the back. The body parts are offset from each other, so nothing moves in unison.</p>
+      <video class="shot" data-auto muted loop playsinline preload="none" width="1440" height="720" poster="../../img/gravedancer/devlog/calm_poster.webp" src="../../img/gravedancer/devlog/calm.mp4" aria-label="Calm idle from behind, Blender and Roblox side by side"></video>
+    </div>
+    <div class="beat">
+      <h3>Draw and sheathe</h3>
+      <p>The swords change parent in the middle of the motion. Markers on the clip tell the game the exact frame to move each one between the back and the hand.</p>
+      <video class="shot" data-auto muted loop playsinline preload="none" width="1440" height="720" poster="../../img/gravedancer/devlog/draw_poster.webp" src="../../img/gravedancer/devlog/draw.mp4" aria-label="Drawing and sheathing both swords, Blender and Roblox side by side"></video>
+    </div>
+    <div class="beat">
+      <h3>Run start and stop</h3>
+      <p>A lean into the first step, and a brake at the end. The travel is keyed in the clips and drives the character in the game, so the feet don't slide while speed changes.</p>
+      <video class="shot" data-auto muted loop playsinline preload="none" width="1440" height="720" poster="../../img/gravedancer/devlog/startstop_poster.webp" src="../../img/gravedancer/devlog/startstop.mp4" aria-label="Idle to run to stop, Blender and Roblox side by side"></video>
+    </div>
+    <div class="beat">
+      <h3>Run into sprint</h3>
+      <p>The run covers 14.5 studs a second and the sprint 26. The game blends them by the character's real speed and keeps both clips on the same stride.</p>
+      <video class="shot" data-auto muted loop playsinline preload="none" width="1440" height="720" poster="../../img/gravedancer/devlog/sprint_poster.webp" src="../../img/gravedancer/devlog/sprint.mp4" aria-label="Run accelerating to a sprint, Blender and Roblox side by side"></video>
+    </div>
+    <div class="beat">
+      <h3>180° pivot</h3>
+      <p>Plays when the player reverses direction at a run. The body turns around a planted foot instead of spinning on the spot.</p>
+      <video class="shot" data-auto muted loop playsinline preload="none" width="1440" height="720" poster="../../img/gravedancer/devlog/pivot_poster.webp" src="../../img/gravedancer/devlog/pivot.mp4" aria-label="Running, then a 180 degree pivot, Blender and Roblox side by side"></video>
+    </div>
+    <div class="beat">
+      <h3>90° turn in place</h3>
+      <p>When the camera swings far enough to the side, Matti steps round to face it.</p>
+      <video class="shot" data-auto muted loop playsinline preload="none" width="1440" height="720" poster="../../img/gravedancer/devlog/turn_poster.webp" src="../../img/gravedancer/devlog/turn.mp4" aria-label="A 90 degree turn in place, Blender and Roblox side by side"></video>
+    </div>
+    <div class="beat">
+      <h3>Three-hit combo</h3>
+      <p>Hold, snap, flow: a short wind-up, a cut that crosses its arc in two or three frames, then a long settle. The last pose of each hit is the first pose of the next, and markers open the window where another click chains on.</p>
+      <video class="shot" data-auto muted loop playsinline preload="none" width="1440" height="720" poster="../../img/gravedancer/devlog/combo_poster.webp" src="../../img/gravedancer/devlog/combo.mp4" aria-label="The three-hit sword combo, Blender and Roblox side by side"></video>
+    </div>
+    <div class="beat">
+      <h3>Dodge roll</h3>
+      <p>20 frames and just over 12 studs of travel, taken straight from the clip.</p>
+      <video class="shot" data-auto muted loop playsinline preload="none" width="1440" height="720" poster="../../img/gravedancer/devlog/dodge_poster.webp" src="../../img/gravedancer/devlog/dodge.mp4" aria-label="A forward dodge roll, Blender and Roblox side by side"></video>
+    </div>
+    <div class="beat">
+      <h3>Charged Special</h3>
+      <p>Three clips: a start, a loop that runs while the key is held, and an eight-hit release that spins through the air and lands in a crouch.</p>
+      <video class="shot" data-auto muted loop playsinline preload="none" width="1440" height="720" poster="../../img/gravedancer/devlog/special_poster.webp" src="../../img/gravedancer/devlog/special.mp4" aria-label="The charged Special attack, Blender and Roblox side by side"></video>
+    </div>
+    <div class="grid g2">
+      <div class="beat">
+        <h3>Jump</h3>
+        <p>Posed at standing height in Blender. Physics adds the height in the game.</p>
+        <video class="shot" data-auto muted loop playsinline preload="none" width="1440" height="720" poster="../../img/gravedancer/devlog/jump_poster.webp" src="../../img/gravedancer/devlog/jump.mp4" aria-label="A jump, Blender and Roblox side by side"></video>
+      </div>
+      <div class="beat">
+        <h3>Double jump</h3>
+        <p>A flip into a heavier landing.</p>
+        <video class="shot" data-auto muted loop playsinline preload="none" width="1440" height="720" poster="../../img/gravedancer/devlog/doublejump_poster.webp" src="../../img/gravedancer/devlog/doublejump.mp4" aria-label="A double jump, Blender and Roblox side by side"></video>
+      </div>
+      <div class="beat">
+        <h3>Light hit</h3>
+        <p>A quick flinch, layered over whatever is already playing.</p>
+        <video class="shot" data-auto muted loop playsinline preload="none" width="1440" height="720" poster="../../img/gravedancer/devlog/light_poster.webp" src="../../img/gravedancer/devlog/light.mp4" aria-label="A light hit reaction, Blender and Roblox side by side"></video>
+      </div>
+      <div class="beat">
+        <h3>Heavy hit</h3>
+        <p>Knocked off the feet, then back up.</p>
+        <video class="shot" data-auto muted loop playsinline preload="none" width="1440" height="720" poster="../../img/gravedancer/devlog/heavy_poster.webp" src="../../img/gravedancer/devlog/heavy.mp4" aria-label="A heavy hit and the start of the get-up, Blender and Roblox side by side"></video>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="runtime">
+  <div class="wrap">
+    <div class="eyebrow v">In Roblox</div>
+    <h2>How the clips run in the game</h2>
+    <div class="grid g2" style="margin-top:20px">
+      <figure><video class="shot" data-auto muted loop playsinline preload="none" width="1200" height="676" poster="../../img/gravedancer/devlog/hero_game_poster.webp" src="../../img/gravedancer/devlog/hero_game.mp4" aria-label="In Roblox: a sprint into a roll, the three-hit combo and the charged Special"></video><figcaption>One take in Roblox Studio: sprint, roll, combo, charge, release.</figcaption></figure>
+      <ul class="ticks">
+        <li><b>From Blender to Studio.</b> A bridge bakes the rig to the R15 joints and sends the transforms straight into Studio, with no FBX step.</li>
+        <li><b>State machine.</b> Movement, turns, attacks, dodge, jumps and hits are states, so each clip has clear rules for when it can start and what can interrupt it.</li>
+        <li><b>Speed blending.</b> Movement clips are mixed by measured speed and matched on foot contact, so a planted foot slips by no more than 1 stud a second in the run.</li>
+        <li><b>Root motion.</b> The dodge, the Special, starts, stops and pivots move the character by the travel in the clip.</li>
+        <li><b>Markers.</b> Keyframe markers carry the sword swaps and combo windows, so timing lives with the animation.</li>
+        <li><b>Foot planting and look.</b> A final pass bends the legs to the ground and turns the head, on top of the finished pose.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="fixes">
+  <div class="wrap">
+    <div class="eyebrow v">Problem solving</div>
+    <h2>What broke, and what fixed it</h2>
+    <div class="grid g3" style="margin-top:20px">
+      <div class="card fix"><h3>Jump height counted twice</h3><p>I had lifted the hips by up to 10.5 studs in the clips. Roblox physics lifts the character as well, so the body would have floated far above its hitbox.</p><p><b>Fix:</b> the hips stay at standing height in the clip. The poses sell the jump and physics does the lifting.</p></div>
+      <div class="card fix"><h3>Attacks over running legs</h3><p>Playing the swings on the upper body only, over a run, looked broken. The chest turns more than 200° in this combo and the legs didn't follow.</p><p><b>Fix:</b> attacks use the full body and Matti stops to swing.</p></div>
+      <div class="card fix"><h3>IK was bending the attacks</h3><p>Roblox's built-in look-at IK bent the chest by up to 103° even with its weight at 0, and the foot IK snapped both feet by 24° as it switched back on.</p><p><b>Fix:</b> a small two-bone solve for the legs and a separate look pass. Attacks 2 and 3 now play within 2° of the Blender clip.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="next">
+  <div class="wrap">
+    <div class="eyebrow v">Next</div>
+    <h2>What's next, and where I'd like feedback</h2>
+    <div class="grid g2" style="margin-top:20px">
+      <div>
+        <h3>Next up</h3>
+        <ul class="ticks">
+          <li>Damage, so hits connect with something</li>
+          <li>Sword trails, camera shake and hitstop</li>
+          <li>Leans while running, and a sword-twirl idle</li>
+          <li>A showcase map with a ramp and stairs to test foot planting</li>
+        </ul>
+      </div>
+      <div>
+        <h3>I'd love your eye on</h3>
+        <ul class="ticks">
+          <li><b>Weight and timing:</b> does each hit of the combo read, and does the third feel strongest?</li>
+          <li><b>Transitions:</b> do any of the starts, stops or turns pop?</li>
+          <li><b>The rig:</b> what would you want in it before you animated with it?</li>
+        </ul>
+        <p style="margin-top:18px"><a class="btn solid" href="../../#contact">Send me feedback →</a> <a class="btn" href="../">Gravedancer case study</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap row" style="justify-content:space-between">
+    <span>© 2026 Samuel Chimezie Okeke · Gravedancer devlog</span>
+    <a href="../">← Gravedancer</a>
+  </div>
+</footer>
+<script>
+  const vids = document.querySelectorAll('video[data-auto]');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    vids.forEach(v => { v.controls = true; });
+  } else {
+    const io = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        if (e.isIntersecting) e.target.play().catch(() => {});
+        else e.target.pause();
+      }
+    }, { rootMargin: '200px 0px' });
+    vids.forEach(v => io.observe(v));
+  }
+</script>
+</body>
+</html>
