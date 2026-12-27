@@ -1,5 +1,5 @@
 :root {
-  --font: "Patrick Hand", "Comic Sans MS", cursive; /* one weight only, so headings use 400 */
+  --font: "Shantell Sans", "Comic Sans MS", cursive;
   --bg: #1d1514;
   --bg2: #281d1b;
   --card: #2f2321;
@@ -15,7 +15,7 @@
 html { scroll-behavior: smooth; }
 body {
   margin: 0; background: var(--bg); color: var(--text);
-  font: 16.5px/1.6 var(--font); font-size-adjust: .52; /* evens out how small Patrick Hand runs */
+  font: 16.5px/1.6 var(--font); font-size-adjust: .52; /* keeps the size even if a fallback font shows */
   -webkit-font-smoothing: antialiased;
 }
 button, input, select, textarea { font-family: inherit; font-size-adjust: .52; }
@@ -24,24 +24,21 @@ a { color: var(--gold); }
 a:hover { color: #ffd27a; }
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
 
-/* Patrick Hand has no bold: no fake bold, key words get a colour instead */
-html { font-synthesis-weight: none; }
-@media screen { p b, li b, p strong, li strong, figcaption b { color: #ffd27a; } }
-
 /* nav */
 .nav { position: sticky; top: 0; z-index: 10; background: rgba(29,21,20,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
 .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; gap: 16px; }
-.nav .brand { font-family: var(--font); font-weight: 400; color: var(--text); text-decoration: none; letter-spacing: .02em; white-space: nowrap; }
+.nav .brand { font-family: var(--font); font-weight: 700; color: var(--text); text-decoration: none; letter-spacing: .02em; white-space: nowrap; }
 .nav ul { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; }
 .nav ul a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 15px; }
 .nav ul a:hover { color: var(--gold); }
 @media (max-width: 640px) { .nav ul { gap: 12px; } .nav ul li.hide-sm { display: none; } .nav .brand { font-size: 15px; } }
+@media (max-width: 420px) { .nav .wrap { gap: 10px; padding: 0 16px; } .nav ul { gap: 10px; } .nav ul a { font-size: 13px; } .nav .brand { font-size: 13px; letter-spacing: 0; } }
 
 /* type */
 h1, h2, h3 { line-height: 1.12; margin: 0 0 .5em; font-family: var(--font); font-size-adjust: .5; letter-spacing: 0; }
-h1 { font-size: clamp(36px, 6vw, 68px); font-weight: 400; }
-h2 { font-size: clamp(26px, 3.6vw, 38px); font-weight: 400; }
-h3 { font-size: 20px; font-weight: 400; }
+h1 { font-size: clamp(36px, 6vw, 68px); font-weight: 700; }
+h2 { font-size: clamp(26px, 3.6vw, 38px); font-weight: 700; }
+h3 { font-size: 20px; font-weight: 600; }
 .eyebrow { color: var(--gold); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: 13px; margin-bottom: 10px; }
 .lead { font-size: clamp(18px, 2.2vw, 21px); color: var(--muted); max-width: 46em; }
 p { margin: 0 0 1em; }

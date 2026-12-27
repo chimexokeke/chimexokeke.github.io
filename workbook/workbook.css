@@ -29,7 +29,7 @@
 /* ---------- workspace ---------- */
 .ws { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 32px; max-width: 1180px; margin: 0 auto; padding: 24px 20px 80px; }
 .topbar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
-.topbar .pname { flex: 1 1 240px; font: 400 24px/1.2 var(--font); font-size-adjust: .5; background: transparent; border: 1px solid transparent; color: var(--text); border-radius: 10px; padding: 6px 10px; margin-left: -10px; min-width: 0; }
+.topbar .pname { flex: 1 1 240px; font: 700 24px/1.2 var(--font); font-size-adjust: .5; background: transparent; border: 1px solid transparent; color: var(--text); border-radius: 10px; padding: 6px 10px; margin-left: -10px; min-width: 0; }
 .topbar .pname:hover, .topbar .pname:focus { border-color: var(--line); outline: none; background: var(--bg2); }
 .status { font-size: 13px; color: var(--muted); min-width: 60px; }
 
@@ -163,7 +163,7 @@
   body.pgdd { background: #fff !important; color: #1d1514 !important; font-size: 11.5pt; }
   body.pgdd > *:not(#print-root) { display: none !important; }
   body.pgdd #print-root { display: block !important; }
-  .wm { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-32deg); font: 400 46pt/1 var(--font); color: rgba(160, 110, 30, .13); white-space: nowrap; pointer-events: none; z-index: 2; letter-spacing: .02em; }
+  .wm { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-32deg); font: 700 46pt/1 var(--font); color: rgba(160, 110, 30, .13); white-space: nowrap; pointer-events: none; z-index: 2; letter-spacing: .02em; }
   .pfoot { position: fixed; bottom: -10mm; left: 0; right: 0; text-align: center; font-size: 8.5pt; color: #8a7a6e; }
   .doc { background: transparent; border: 0; padding: 0; }
   .doc .d-eyebrow, .doc h3 { color: #a8681a; }
